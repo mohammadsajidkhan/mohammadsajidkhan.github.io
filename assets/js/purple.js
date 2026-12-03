@@ -15,6 +15,7 @@
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     toggle.querySelector('.theme-icon').textContent = dark ? '☼' : '◐';
+    toggle.querySelector('.theme-label').textContent = dark ? 'Day mode' : 'Night mode';
   };
   syncToggle();
   toggle.addEventListener('click', () => {

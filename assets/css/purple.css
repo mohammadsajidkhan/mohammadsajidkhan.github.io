@@ -154,3 +154,12 @@ html[data-theme="dark"] .writing a, html[data-theme="dark"] .paper { color: var(
   .reveal { opacity: 1; transform: none; transition: none; }
   .minifig .wave-arm { animation: none; }
 }
+
+/* The theme control previews its destination mode in the button text. */
+.theme-toggle .theme-label { white-space: nowrap; }
+.night-only { display: none; }
+html[data-theme="dark"] .night-only { display: inline; }
+.minifig .night-cape { fill: #563b7d; stroke: #342247; stroke-width: 1; }
+.minifig .night-hat { fill: #38264f; stroke: #241a35; stroke-width: 1; }
+.minifig .night-hat-band { fill: #d8b86a; }
+.minifig .night-star { fill: #f5db91; }

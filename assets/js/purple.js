@@ -24,6 +24,28 @@
     syncToggle();
   });
 
+  // Let the technical grid and glow follow a mouse or pen without tracking touch scrolling.
+  let pointerFrame = 0;
+  let pointerX = window.innerWidth * 0.52;
+  let pointerY = window.innerHeight * 0.36;
+  const paintPointer = () => {
+    root.style.setProperty('--pointer-x', pointerX + 'px');
+    root.style.setProperty('--pointer-y', pointerY + 'px');
+    pointerFrame = 0;
+  };
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
+  }, { passive: true });
+  window.addEventListener('pointerout', event => {
+    if (event.relatedTarget !== null) return;
+    pointerX = window.innerWidth * 0.52;
+    pointerY = window.innerHeight * 0.36;
+    if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
+  }, { passive: true });
+
   const updateProgress = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';

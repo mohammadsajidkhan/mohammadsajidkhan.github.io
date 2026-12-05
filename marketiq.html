@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MarketIQ | Interactive case study</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#251a36;font:16px/1.6 system-ui}main{width:min(920px,90%);margin:32px auto 72px}a{color:#64399b}header{margin:36px 0}h1{font-size:clamp(44px,8vw,78px);line-height:1;margin:10px 0;letter-spacing:-.06em}small{color:#654985;font-weight:700}section{margin:24px 0;padding:clamp(18px,4vw,36px);background:white;border:1px solid #dfd5ed;border-radius:18px}h2{margin:0 0 12px}select{display:block;padding:10px;color:inherit;font:inherit;border-radius:8px;max-width:100%}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 4px;border-bottom:1px solid #ece6f2}li{margin:10px 0}output{display:block;margin:18px 0;color:#63369d;font-weight:bold}</style><main><a href="index.html#work">← Portfolio</a><header><small>Interactive case study · Synthetic data</small><h1>MarketIQ</h1><p>Explore a sales territory, see which accounts employ the most people, and inspect the architecture behind the analyst experience.</p></header>
+<section><h2>Territory explorer</h2><label for="region">Which territory would you like to review?</label><select id="region"><option>All territories</option><option>Europe</option><option>North America</option></select><output id="insight" aria-live="polite"></output><table><thead><tr><th>Account</th><th>Territory</th><th>Employees</th></tr></thead><tbody id="rows"></tbody></table><p><small>This browser demo uses fictional accounts and calculates results locally.</small></p></section>
+<section><h2>My contributions and their impact</h2><ul><li><b>Built Azure AI Foundry workflows.</b> Sales teams could ask a question in natural language and receive an authorized account insight inside Microsoft Teams.</li><li><b>Designed Snowflake semantic views.</b> Shared definitions gave the analyst a consistent way to query account and workforce data across source systems.</li><li><b>Improved site geolocation.</b> Combining address matching with country and postal checks added coordinates for roughly 50,000 sites, making more customer locations available for territory analysis.</li></ul></section>
+<section><h2>How the analyst works</h2><h3>Delivered workflow</h3><p>A Teams question enters an Azure AI Foundry workflow scoped to one customer and one insight. The response presents authorized findings with geographic context.</p><h3>Proposed Cortex architecture</h3><ol><li><b>Plan.</b> A Snowflake Cortex Agent selects the tools needed for a question spanning multiple customer groups or insight types.</li><li><b>Authorize.</b> A stored procedure validates the requesting user and the requested customer groups before querying data.</li><li><b>Query.</b> Semantic views expose account, workforce, product and financial measures using shared business definitions.</li><li><b>Present.</b> A Teams card combines a narrative, map and ranked account table with a link back to MarketIQ.</li></ol></section></main>
+<script>
+const accounts = [
+  ['Aster Instruments', 'Europe', 840],
+  ['Juniper Robotics', 'North America', 620],
+  ['Linden Optics', 'Europe', 410],
+  ['Cedar Systems', 'North America', 280]
+];
+const region = document.querySelector('#region');
+function renderTerritory() {
+  const matches = accounts.filter(account => region.selectedIndex === 0 || account[1] === region.value);
+  document.querySelector('#rows').replaceChildren(...matches.map(account => {
+    const row = document.createElement('tr');
+    for (const value of account) row.insertCell().textContent = value;
+    return row;
+  }));
+  const employees = matches.reduce((total, account) => total + account[2], 0);
+  document.querySelector('#insight').textContent = matches.length + ' accounts employ ' + employees.toLocaleString('en-US') + ' people. ' + matches[0][0] + ' has the largest workforce.';
+}
+region.addEventListener('change', renderTerritory);
+renderTerritory();
+</script></html>

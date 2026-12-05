@@ -1,24 +1,39 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Divyadrishti | Engineering portfolio</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#291e37;font:16px/1.6 system-ui}main{max-width:900px;margin:auto;padding:32px 5% 72px}header{padding:38px 0 18px}h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.055em;line-height:1.05;margin:8px 0}small,a{color:#653d98}section{background:white;border:1px solid #ded5ea;border-radius:18px;padding:clamp(20px,4vw,36px);margin:18px 0}h2{margin:0}select{display:block;font:inherit;padding:9px;max-width:100%}output{display:block;background:#f1ebfa;padding:16px;border-left:4px solid #7951ad;margin-top:20px}output p{margin:.4em 0}li+li{margin-top:10px}</style></head><body><main><a href="index.html#work">← Portfolio</a><header><small>Industrial computer vision</small><h1>Divyadrishti</h1></header><section><h2>Inspect a glass production line</h2><p>Select a simulated camera reading to see when the operator would receive an alert.</p><label>Camera frame<select id="scenario"><option>Line A · 72 mm</option><option>Line A · 49 mm</option><option>Line B · unreadable</option></select></label><output for="scenario" aria-live="polite"><strong id="result">72 mm · Within range</strong><p id="note">The sample reading falls within the illustrative 60–85 mm operating band.</p></output><small>Illustrative simulation using synthetic data.</small></section><section><h2>Architecture walkthrough</h2><p>Camera frame → OCR reading → range check → operator alert</p></section><section><h2>My contributions and impact</h2><ul><li>Led a five-person team building the vision platform for a glass manufacturer. Platform scalability improved 40% and cloud costs fell 30%.</li><li>Implemented real-time OCR for liquid-level monitoring so operators could track production conditions.</li><li>Managed AWS resources and budgets, and built Azure ML and Dataiku pipelines for model deployment and lifecycle tracking across projects.</li></ul></section></main><script>
-const scenarios = [
-  {
-    "result": "72 mm · Within range",
-    "note": "The sample reading falls within the illustrative 60–85 mm operating band."
-  },
-  {
-    "result": "49 mm · Low level alert",
-    "note": "The reading is 11 mm below the lower limit. Inspect the liquid feed."
-  },
-  {
-    "result": "Unreadable · Request inspection",
-    "note": "The readout is obscured. Withhold the level estimate and review the frame."
-  }
-];
-const selector = document.querySelector('#scenario');
-selector.addEventListener('change', () => {
-  const selected = scenarios[selector.selectedIndex];
-  document.querySelector('#result').textContent = selected.result;
-  document.querySelector('#note').textContent = selected.note;
-});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Divyadrishti · Glass line monitor</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f8;color:#242331;font:16px/1.55 system-ui}main,nav{width:min(1120px,92%);margin:auto}nav,.controls,.reading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding:15px 0}a{color:#63428b}header{background:#282138;color:white;padding:36px max(4%,calc((100vw - 1120px)/2));border-bottom:4px solid #b198d3}h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.055em;line-height:1;margin:10px 0}header p{max-width:72ch;color:#e1d9ef}h2,h3{margin:0}.controls{padding:24px 0}select,input{font:inherit;accent-color:#694799}select{padding:7px;border-radius:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{padding:22px;background:white;border:1px solid #ddd9e6;border-radius:14px;min-width:0}main>section{margin:18px 0}small{font-size:13px}.frame{position:relative;background:repeating-linear-gradient(0deg,#243235 0 2px,#28383b 2px 5px);border-radius:9px;color:#daf1df;padding:18px;margin:12px 0;font:14px monospace}.display{margin:24px auto;width:max-content;max-width:100%;outline:2px dashed #8ac4ab;outline-offset:6px;background:#101f22;padding:8px 16px;font:bold 40px monospace;color:#9be2b8}.chart{width:100%;display:block;background:#faf9fc}.reading{margin-top:16px}.reading strong{color:#5b3883}input{width:100%}.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:18px 0}.node{flex:1 1 126px;border:1px solid #d5c8e4;background:#f6f2fa;padding:12px;border-radius:8px}.node b,.node small{display:block}.arrow{align-self:center;color:#72559a}.branch{padding:12px;border-left:4px solid #b695d8;background:#faf7fc}li+li{margin-top:8px}@media(max-width:720px){.grid{grid-template-columns:1fr}.flow{flex-direction:column}.node{flex:auto}.arrow{transform:rotate(90deg)}}
+</style></head><body><nav><b>Divyadrishti</b><a href="index.html#work">← Portfolio</a></nav><header><small>Industrial computer vision</small><h1>Glass line monitor</h1><p>A camera reads a level indicator on the production line. Operators can inspect the reading, see how it has changed, and distinguish a low level from a camera frame that needs review.</p></header><main>
+<div class="controls"><div><h2>Shift replay</h2><small>Simulated frames and readings · Illustrative operating range 60–85 mm</small></div><label>Recording <select id="scenario"><option>Line A · Stable level</option><option>Line A · Falling level</option><option>Line B · Obscured display</option></select></label></div>
+<div class="grid"><section><h3>Camera inspection</h3><div class="frame"><span id="camera"></span><div class="display" id="digits"></div><small>OCR inspection area</small></div><label for="sample">Inspect sample <b id="stamp"></b></label><input type="range" min="0" max="5" value="5" id="sample"></section><section><h3>Level history</h3><p>Six samples at one-minute intervals. The shaded band marks the operating range.</p><svg class="chart" viewBox="0 0 340 116" role="img" aria-label="Liquid level history in millimetres"><rect x="30" y="25" width="292" height="37.5" fill="#e0efe6"/><g font-size="10" fill="#494153"><text x="6" y="29">85</text><text x="6" y="66">60</text><text x="30" y="112">08:00</text><text x="289" y="112">08:05</text></g><g id="plot"></g></svg><div class="reading" aria-live="polite"><strong id="state"></strong><span id="action"></span></div></section></div>
+<section><h2>AWS reference architecture</h2><p>This illustrative deployment shows how a plant camera can feed a cloud dashboard. The edge gateway opens the camera stream inside the plant network and sends video to AWS over an authenticated connection.</p><div class="flow"><div class="node"><b>IP camera</b><small>Captures the gauge</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Edge gateway</b><small>RTSP client and video producer</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Kinesis Video Streams</b><small>Ingests video fragments</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Amazon ECS</b><small>Worker decodes frames and runs OCR</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>DynamoDB</b><small>Stores timestamped readings</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Analytics dashboard</b><small>Queries readings through API Gateway and Lambda</small></div></div><p><b>Camera to gateway.</b> RTSP establishes and controls the streaming session. RTP typically carries the video frames. The gateway packages the stream for Kinesis Video Streams.</p><p class="branch"><b>Alert branch from the OCR worker.</b> A readable value outside the operating range can trigger an Amazon SNS notification. An unreadable frame produces a review event and a gap in the trend.</p></section><section><h2>My contributions and impact</h2><ul><li>Led a five-person team building the vision platform for a glass manufacturer. Platform scalability improved 40% and cloud costs fell 30%.</li><li>Implemented real-time OCR for liquid-level monitoring so operators could track production conditions.</li><li>Managed AWS resources and budgets, and built Azure ML and Dataiku pipelines for model deployment and lifecycle tracking across projects.</li></ul></section></main>
+<script>
+const recordings = [[70,72,71,74,73,72],[75,72,66,61,54,49],[70,71,69,68,null,null]];
+const get = id => document.getElementById(id);
+function render() {
+  const recording = get('scenario').selectedIndex;
+  const values = recordings[recording];
+  const index = Number(get('sample').value);
+  const value = values[index];
+  const time = '08:0' + index;
+  get('stamp').textContent = time;
+  get('camera').textContent = (recording === 2 ? 'LINE B' : 'LINE A') + ' / ' + time;
+  get('digits').textContent = value === null ? '▒▒ mm' : value + ' mm';
+  get('state').textContent = value === null ? 'Unreadable' : value < 60 ? 'Low level alert' : 'Within range';
+  get('action').textContent = value === null ? 'Review camera visibility.' : value < 60 ? (60-value)+' mm below the lower limit.' : 'Continue monitoring.';
+  let path = '';
+  const marks = [];
+  values.forEach((v,i) => {
+    const x = 34 + i*56;
+    if(v === null) {
+      marks.push('<text x="'+x+'" y="94" text-anchor="middle" fill="#85532e">×</text>');
+      return;
+    }
+    const y = 25+(85-v)*1.5;
+    path += (i===0 || values[i-1]===null ? 'M' : 'L')+x+' '+y+' ';
+    marks.push('<circle cx="'+x+'" cy="'+y+'" r="'+(index===i?5:3)+'" fill="#694799"/>');
+  });
+  get('plot').innerHTML = '<path d="'+path+'" fill="none" stroke="#8057a9" stroke-width="2"/>'+marks.join('');
+  get('plot').parentNode.setAttribute('aria-label','Level readings in millimetres from 08:00 through 08:05: '+values.map(v=>v===null?'unreadable':v).join(', '));
+}
+get('scenario').addEventListener('change',render);
+get('sample').addEventListener('input',render);
+render();
 </script></body></html>

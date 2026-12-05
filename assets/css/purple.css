@@ -163,3 +163,61 @@ html[data-theme="dark"] .night-only { display: inline; }
 .minifig .night-hat { fill: #38264f; stroke: #241a35; stroke-width: 1; }
 .minifig .night-hat-band { fill: #d8b86a; }
 .minifig .night-star { fill: #f5db91; }
+
+
+/* Cursor spotlight and circuit-grid backdrop. */
+body {
+  position: relative;
+  isolation: isolate;
+}
+header, main, footer, .skip:focus { position: relative; z-index: 1; }
+header { z-index: 10; }
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  background: radial-gradient(
+    520px circle at var(--pointer-x, 52vw) var(--pointer-y, 36vh),
+    rgba(132, 92, 199, .16),
+    rgba(132, 92, 199, .055) 36%,
+    transparent 72%
+  );
+  transition: opacity .25s ease;
+}
+body::after {
+  background-image:
+    radial-gradient(circle, rgba(112, 67, 190, .28) 1.2px, transparent 1.5px),
+    linear-gradient(rgba(112, 67, 190, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 67, 190, .055) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at var(--pointer-x, 52vw) var(--pointer-y, 36vh), #000 0%, rgba(0, 0, 0, .64) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 74% at var(--pointer-x, 52vw) var(--pointer-y, 36vh), #000 0%, rgba(0, 0, 0, .64) 45%, transparent 100%);
+  opacity: .48;
+  transition: opacity .25s ease;
+}
+html[data-theme="dark"] body::before {
+  background: radial-gradient(
+    560px circle at var(--pointer-x, 52vw) var(--pointer-y, 36vh),
+    rgba(171, 132, 231, .22),
+    rgba(133, 98, 185, .08) 38%,
+    transparent 74%
+  );
+}
+html[data-theme="dark"] body::after {
+  background-image:
+    radial-gradient(circle, rgba(189, 157, 235, .34) 1.2px, transparent 1.5px),
+    linear-gradient(rgba(189, 157, 235, .085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(189, 157, 235, .085) 1px, transparent 1px);
+  opacity: .58;
+}
+@media (max-width: 700px) {
+  body::after { opacity: .25; }
+  html[data-theme="dark"] body::after { opacity: .34; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { transition: none; }
+}

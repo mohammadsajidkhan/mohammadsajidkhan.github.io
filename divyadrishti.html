@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Divyadrishti | Engineering portfolio</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#291e37;font:16px/1.6 system-ui}main{max-width:900px;margin:auto;padding:32px 5% 72px}header{padding:38px 0 18px}h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.055em;line-height:1.05;margin:8px 0}small,a{color:#653d98}section{background:white;border:1px solid #ded5ea;border-radius:18px;padding:clamp(20px,4vw,36px);margin:18px 0}h2{margin:0}select{display:block;font:inherit;padding:9px;max-width:100%}output{display:block;background:#f1ebfa;padding:16px;border-left:4px solid #7951ad;margin-top:20px}output p{margin:.4em 0}li+li{margin-top:10px}</style></head><body><main><a href="index.html#work">← Portfolio</a><header><small>Industrial computer vision</small><h1>Divyadrishti</h1></header><section><h2>Inspect a glass production line</h2><p>Select a simulated camera reading to see when the operator would receive an alert.</p><label>Camera frame<select id="scenario"><option>Line A · 72 mm</option><option>Line A · 49 mm</option><option>Line B · unreadable</option></select></label><output for="scenario" aria-live="polite"><strong id="result">72 mm · Within range</strong><p id="note">The sample reading falls within the illustrative 60–85 mm operating band.</p></output><small>Illustrative simulation using synthetic data.</small></section><section><h2>Architecture walkthrough</h2><p>Camera frame → OCR reading → range check → operator alert</p></section><section><h2>My contributions and impact</h2><ul><li>Led a five-person team building the vision platform for a glass manufacturer. Platform scalability improved 40% and cloud costs fell 30%.</li><li>Implemented real-time OCR for liquid-level monitoring so operators could track production conditions.</li><li>Managed AWS resources and budgets, and built Azure ML and Dataiku pipelines for model deployment and lifecycle tracking across projects.</li></ul></section></main><script>
+const scenarios = [
+  {
+    "result": "72 mm · Within range",
+    "note": "The sample reading falls within the illustrative 60–85 mm operating band."
+  },
+  {
+    "result": "49 mm · Low level alert",
+    "note": "The reading is 11 mm below the lower limit. Inspect the liquid feed."
+  },
+  {
+    "result": "Unreadable · Request inspection",
+    "note": "The readout is obscured. Withhold the level estimate and review the frame."
+  }
+];
+const selector = document.querySelector('#scenario');
+selector.addEventListener('change', () => {
+  const selected = scenarios[selector.selectedIndex];
+  document.querySelector('#result').textContent = selected.result;
+  document.querySelector('#note').textContent = selected.note;
+});
+</script></body></html>

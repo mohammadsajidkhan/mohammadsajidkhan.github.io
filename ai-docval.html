@@ -1,24 +1,31 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI-DocVal | Engineering portfolio</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#291e37;font:16px/1.6 system-ui}main{max-width:900px;margin:auto;padding:32px 5% 72px}header{padding:38px 0 18px}h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.055em;line-height:1.05;margin:8px 0}small,a{color:#653d98}section{background:white;border:1px solid #ded5ea;border-radius:18px;padding:clamp(20px,4vw,36px);margin:18px 0}h2{margin:0}select{display:block;font:inherit;padding:9px;max-width:100%}output{display:block;background:#f1ebfa;padding:16px;border-left:4px solid #7951ad;margin-top:20px}output p{margin:.4em 0}li+li{margin-top:10px}</style></head><body><main><a href="index.html#work">← Portfolio</a><header><small>Document validation</small><h1>AI-DocVal</h1></header><section><h2>Review a document extraction</h2><p>Compare mock OCR output with validation rules to see which fields need human review.</p><label>Document sample<select id="scenario"><option>Printed form</option><option>Handwritten form</option><option>Incomplete scan</option></select></label><output for="scenario" aria-live="polite"><strong id="result">Accepted · 2 of 2 fields passed</strong><p id="note">Reference INV-204 and amount 240.00 pass the required-field and numeric checks.</p></output><small>Illustrative simulation using synthetic data.</small></section><section><h2>Architecture walkthrough</h2><p>Document image → preprocessing → OCR extraction → validation rules → API response</p></section><section><h2>My contributions and impact</h2><ul><li>Developed the product’s web APIs using object-oriented design and onion architecture to separate business logic from infrastructure.</li><li>Built a handwritten-text parser using Python, OpenCV and Tesseract OCR.</li><li>AI-DocVal became Infosys intellectual property and generated $100K annually. Infosys recognized my contribution with its INSTA RISE award.</li></ul></section></main><script>
-const scenarios = [
-  {
-    "result": "Accepted · 2 of 2 fields passed",
-    "note": "Reference INV-204 and amount 240.00 pass the required-field and numeric checks."
-  },
-  {
-    "result": "Review · Invalid amount",
-    "note": "Reference INV-318 is present. The extracted amount ‘I80.00’ contains a letter. Review the original before accepting it."
-  },
-  {
-    "result": "Review · Missing identifier",
-    "note": "The amount 75.00 is numeric, but the reference field is blank. Request a clearer scan."
-  }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI-DocVal · Document review desk</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4f8;color:#292637;font:16px/1.55 system-ui}nav,main{width:min(1080px,92%);margin:auto}nav{display:flex;justify-content:space-between;padding:18px 0}a{color:#63438e}header{padding:38px max(4%,calc((100vw - 1080px)/2));background:#302440;color:white;border-bottom:4px solid #ac91d3}header p{max-width:65ch;color:#ebe4f4}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.06em;line-height:1.05;margin:12px 0}h2,h3{margin:0}.grid,.flow{display:grid;gap:15px}.grid{grid-template-columns:1fr 1fr;margin:18px 0}.flow{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));padding:0;list-style:none;counter-reset:stage}.flow li{counter-increment:stage;background:#f5f1fa;padding:14px;border-top:3px solid #a78bc8}.flow li:before{content:counter(stage,decimal-leading-zero);display:block;font:14px monospace;color:#744f9c}.flow b{display:block}section{background:white;padding:22px;border:1px solid #ded9e6;border-radius:14px;margin:16px 0;min-width:0}.grid section{margin:0}button,select,input{font:inherit;padding:8px;max-width:100%}button{background:#613b8b;color:white;border:0;border-radius:6px;cursor:pointer}button.secondary{background:#eee8f5;color:#412659}output{display:block;margin-top:12px;color:#59367d;font-weight:650}.sheet{background:#fffcf4;border:1px solid #ddd2bc;box-shadow:2px 4px 0 #eee8dd;padding:24px;margin-top:16px;font-family:Georgia,serif}.sheet b{font-size:24px}.sheet p{border-bottom:1px dashed #bdb5a1;padding:8px 0}.field{display:grid;margin:12px 0}.bars{display:grid;gap:12px}.bars meter{width:100%;display:block;height:18px}.metric{font-size:42px;color:#62418b}.log{max-height:200px;overflow:auto}small{color:#61596b}header small{color:#dfd2ee}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style></head><body><nav><b>AI-DocVal</b><a href="index.html#work">← Portfolio</a></nav><header><small>AI-DocVal</small><h1>Document review desk</h1><p>Inspect a sample invoice alongside its extracted fields. Compare the text, correct a transcription, and run the checks to decide whether the record can be accepted.</p></header><main><section><label>Document sample <select id="sample"><option>Printed invoice</option><option>Handwritten amount</option><option>Incomplete scan</option></select></label> <small>Simulated scans and OCR output</small></section><div class="grid"><section><h2>Source document</h2><div class="sheet"><small>Supplier invoice</small><p><b id="supplier"></b></p><p>Reference · <span id="ref"></span></p><p>Amount due · <span id="amount"></span></p></div></section><section><h2>Extracted fields</h2><label class="field">Invoice reference<input id="refInput"></label><label class="field">Amount (USD)<input id="amountInput" inputmode="decimal"></label><button id="check">Validate fields</button><output id="status" aria-live="polite"></output></section></div><section><h2>Architecture walkthrough</h2><ol class="flow"><li><b>Document input</b>Receive a scanned or handwritten document.</li><li><b>Preprocessing</b>OpenCV prepares image regions for reading.</li><li><b>Extraction</b>Tesseract converts those regions into candidate text.</li><li><b>Validation API</b>Domain rules evaluate the fields. A reviewer resolves uncertain results.</li></ol></section><section><h2>My contributions and impact</h2><ul><li>Developed the product’s web APIs using object-oriented design and onion architecture to separate business logic from infrastructure.</li><li>Built a handwritten-text parser using Python, OpenCV and Tesseract OCR.</li><li>AI-DocVal became Infosys intellectual property and generated $100K annually. Infosys recognized my contribution with its INSTA RISE award.</li></ul></section></main><script>
+const get = id => document.getElementById(id);
+const samples=[
+  ['Aster Supply','INV-204','240.00','240.00'],
+  ['Linden Works','INV-318','180.00','I80.00'],
+  ['Cedar Studio','','75.00','75.00']
 ];
-const selector = document.querySelector('#scenario');
-selector.addEventListener('change', () => {
-  const selected = scenarios[selector.selectedIndex];
-  document.querySelector('#result').textContent = selected.result;
-  document.querySelector('#note').textContent = selected.note;
-});
+function validate(){
+  const reference=get('refInput').value.trim();
+  const amount=get('amountInput').value.trim();
+  const issues=[];
+  if(!/^INV-[0-9]+$/.test(reference)) issues.push('A reference in INV-number format is required.');
+  if(!/^[0-9]+\.[0-9]{2}$/.test(amount)) issues.push('Enter a numeric amount with two decimal places.');
+  if(!samples[get('sample').selectedIndex][1]) issues.push('Request a clearer scan to verify the missing reference.');
+  get('status').textContent=issues.length?'Review required. '+issues.join(' '):'Accepted · Both fields passed the sample format checks.';
+}
+function selectSample(){
+  const [supplier,reference,amount,extracted]=samples[get('sample').selectedIndex];
+  get('supplier').textContent=supplier;
+  get('ref').textContent=reference || '[cropped from scan]';
+  get('amount').textContent='$'+amount;
+  get('amount').style.fontStyle=get('sample').selectedIndex===1?'italic':'normal';
+  get('refInput').value=reference;
+  get('amountInput').value=extracted;
+  validate();
+}
+get('sample').onchange=selectSample;
+get('check').onclick=validate;
+for(const id of ['refInput','amountInput']) get(id).oninput=()=>{get('status').textContent='Edited · Validate to update the decision.'};
+selectSample();
 </script></body></html>
